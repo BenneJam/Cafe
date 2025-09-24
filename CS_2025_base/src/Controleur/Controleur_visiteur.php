@@ -5,6 +5,7 @@ namespace App\Controleur;
 use App\Modele\Modele_Entreprise;
 use App\Modele\Modele_Salarie;
 use App\Modele\Modele_Utilisateur;
+use App\Modele\Modele_Finalite;
 use App\Vue\Vue_AfficherMessage;
 use App\Vue\Vue_Connexion_Formulaire_client;
 use App\Vue\Vue_ConsentementRGPD;
@@ -77,7 +78,7 @@ class Controleur_visiteur
                     case 1:
                     case 2:
                         //$_SESSION["typeConnexionBack"] = "gestionnaireCatalogue";
-                        $this->vue->setMenu(new Vue_Menu_Administration());
+                        $this->vue->setMenu(new Vue_Menu_Administration($_SESSION["idCategorie_utilisateur"]));
                         $this->vue->addToCorps(new Vue_AfficherMessage("Bienvenue !!"));
                         break;
                     case 3:
@@ -92,17 +93,10 @@ class Controleur_visiteur
                         //  include "./Controleur/Controleur_Catalogue_client.php";
                         //$catalogueClientController = new \App\Controleur\Controleur_Catalogue_client($Vue);
                         return $this->catalogue_clientController->default($request, $response, $args);
-
-                    case 5:
-                        //$_SESSION["typeConnexionBack"] = "commercialCafe";
-                        $_SESSION["idCommercial"] = $utilisateur["idUtilisateur"];
-                        $_SESSION["idCommercial"] = Modele_Salarie::Salarie_Select_byId($_SESSION["idUtilisateur"])["idCommercial"];
-                        //  include "./Controleur/Controleur_Catalogue_client.php";
-                        //$catalogueClientController = new \App\Controleur\Controleur_Catalogue_client($Vue);
-                        return $this->catalogue_clientController->default($request, $response, $args);
                 }
             } else {
-                $this->vue->addToCorps(new Vue_ConsentementRGPD($utilisateur));
+                $finalite = Modele_Finalite::Finalite_DonneListe();
+                $this->vue->addToCorps(new Vue_ConsentementRGPD($finalite, $utilisateur));
             }
         } else {
             $this->vue->setEntete(new Vue_Structure_Entete());
@@ -140,7 +134,7 @@ class Controleur_visiteur
                                     case 1:
                                     case 2:
                                         //$_SESSION["typeConnexionBack"] = "gestionnaireCatalogue";
-                                        $this->vue->setMenu(new Vue_Menu_Administration());
+                                        $this->vue->setMenu(new Vue_Menu_Administration($_SESSION["idCategorie_utilisateur"]));
                                         $this->vue->addToCorps(new Vue_AfficherMessage("Bienvenue !!"));
                                         break;
                                     case 3:
@@ -155,17 +149,10 @@ class Controleur_visiteur
                                         //  include "./Controleur/Controleur_Catalogue_client.php";
                                         //$catalogueClientController = new \App\Controleur\Controleur_Catalogue_client($Vue);
                                         return $this->catalogue_clientController->default($request, $response, $args);
-
-                                    case 5:
-                                        //$_SESSION["typeConnexionBack"] = "commercialCafe";
-                                        $_SESSION["idCommercial"] = $utilisateur["idUtilisateur"];
-                                        $_SESSION["idCommercial"] = Modele_Salarie::Salarie_Select_byId($_SESSION["idUtilisateur"])["idCommercial"];
-                                        //  include "./Controleur/Controleur_Catalogue_client.php";
-                                        //$catalogueClientController = new \App\Controleur\Controleur_Catalogue_client($Vue);
-                                        return $this->catalogue_clientController->default($request, $response, $args);
                                 }
                             } else {
-                                $this->vue->addToCorps(new Vue_ConsentementRGPD($utilisateur));
+                                $finalite = Modele_Finalite::Finalite_DonneListe();
+                                $this->vue->addToCorps(new Vue_ConsentementRGPD($finalite, $utilisateur));
                             }
                         }
                     } else {

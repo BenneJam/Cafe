@@ -1,21 +1,26 @@
 <?php
 
 namespace App\Vue;
+
 use App\Utilitaire\Vue_Composant;
 
 class Vue_ConsentementRGPD extends Vue_Composant
 {
     private string $msgErreur;
     private $utilisateur;
-    public function __construct($utilisateur, string $msgErreur ="")
+    private array $tabFinalite = [];
+    public function __construct($utilisateur, string $msgErreur = "", array $tabFinalite = [])
     {
-        $this->utilisateur=$utilisateur;
-        $this->msgErreur=$msgErreur;
+        $this->utilisateur = $utilisateur;
+        $this->msgErreur = $msgErreur;
+        $this->tabFinalite = $tabFinalite;
+        $this->tabFinalite['id'] = $tabFinalite['idFinalite'] ?? null;
+        $this->tabFinalite['libelle'] = $tabFinalite['libelle_finalite'] ?? null;
     }
 
     function donneTexte(): string
     {
-        $str= "<H1>Objet du traitement (finalité et base légale)</H1>
+        $str = "<H1>Objet du traitement (finalité et base légale)</H1>
 La société ABCD, dont le siège est situé à CONFIANCE (96 000), Rue la Transparence, dispose d’un site internet de vente en ligne. Ce site permet de recevoir les commandes de nos clients et les données collectées à cette occasion sont enregistrées et traitées dans un fichier clients.
 
 Ce fichier permet de :
@@ -72,13 +77,25 @@ Rue la Transparence
 
 Si vous estimez, après avoir contacté la société ABCD, que vos droits « Informatique et Libertés » ne sont pas respectés, vous pouvez adresser une réclamation en ligne à la CNIL.
 <br>
-    <form action='/Gerer_Rgpd/validerRGPD' method='post'> 
-        
-         <button type='submit' name='accepterRGPD' value='1' >JE LE VEUX !</button>
+    <form action='/Gerer_Rgpd/validerRGPD' method='post'>";
+        foreach ($this->tabFinalite as $finalite) {
+            $str .= "
+        <label>
+            <input type='radio' name='consentement' value='oui' required>
+            J'accepte le traitement de mes données personnelles conformément à la politique RGPD.
+        </label>
+        <br>
+        <label>
+            <input type='radio' name='consentement' value='non' required>
+            Je refuse le traitement de mes données personnelles.
+        </label>
+        <br>";
+            $str .= "
+         <button type='submit'>JE LE VEUX !</button>
     </form>
-
 ";
-        
-        return $str;
+
+            return $str;
+        }
     }
 }

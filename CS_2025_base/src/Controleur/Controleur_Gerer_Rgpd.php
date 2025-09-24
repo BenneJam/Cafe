@@ -1,7 +1,9 @@
 <?php
+
 namespace App\Controleur;
 
 use App\Modele\Modele_Entreprise;
+use App\Modele\Modele_Finalite;
 use App\Modele\Modele_Salarie;
 use App\Modele\Modele_Utilisateur;
 use App\Utilitaire\Vue;
@@ -43,7 +45,7 @@ class Controleur_Gerer_Rgpd
                 $this->vue->addToCorps(new Vue_Connexion_Formulaire_client());
             } else {
 
-
+                $finalite = Modele_Finalite::Finalite_DonneListe();
                 $utilisateur = Modele_Utilisateur::Utilisateur_Select_ParId($_SESSION["idUtilisateur"]);
                 if ($utilisateur != null) {
                     Modele_Utilisateur::Utilisateur_UpdateRgpd($utilisateur["idUtilisateur"], $_REQUEST["accepterRGPD"], $_SERVER['REMOTE_ADDR']);
@@ -51,7 +53,7 @@ class Controleur_Gerer_Rgpd
                     switch ($utilisateur["idCategorie_utilisateur"]) {
                         case 1:
                         case 2:
-                            $this->vue->setMenu(new Vue_Menu_Administration());
+                            $this->vue->setMenu(new Vue_Menu_Administration($_SESSION["idCategorie_utilisateur"]));
                             $this->vue->addToCorps(new Vue_AfficherMessage("Bienvenue !!"));
                             break;
                         case 3:
@@ -66,21 +68,17 @@ class Controleur_Gerer_Rgpd
                             //  include "./Controleur/Controleur_Catalogue_client.php";
                             //$catalogueClientController = new \App\Controleur\Controleur_Catalogue_client($Vue);
                             return $this->catalogue_clientController->default($request, $response, $args);
-
-                     
                     }
                 } else {
                     $this->vue->addToCorps(new \App\Vue\Vue_AfficherMessage("Erreur utilisateur non trouvé"));
-
                 }
             }
         } else {
+            $finalite = Modele_Finalite::Finalite_DonneListe();
             $utilisateur = Modele_Utilisateur::Utilisateur_Select_ParId($_SESSION["idUtilisateur"]);
-
-            $this->vue->addToCorps(new Vue_ConsentementRGPD($utilisateur));
+            $this->vue->addToCorps(new Vue_ConsentementRGPD($finalite, $utilisateur));
         }
         $response->getBody()->write($this->vue->donneStr());
         return $response;
     }
-
 }

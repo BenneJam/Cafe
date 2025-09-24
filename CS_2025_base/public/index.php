@@ -42,7 +42,7 @@ $visiteurController = new \App\Controleur\Controleur_visiteur($Vue, $catalogueCl
 if (isset($_SESSION["idCategorie_utilisateur"])) {
     $typeConnexion = $_SESSION["idCategorie_utilisateur"];
 } else {
-    $typeConnexion = "0";
+    $typeConnexion = 0;
 }
 
 
@@ -62,13 +62,14 @@ switch ((int) $typeConnexion) {
         $app->get('/visiteur/reinitmdp', [$visiteurController, 'reinitmdp']);
         $app->post('/visiteur/reinitmdpconfirm', [$visiteurController, 'reinitmdpconfirm']);
         $app->post('/visiteur/submitModifMDPForce', [$visiteurController, 'submitModifMDPForce']);
+        $app->post('/acceptation_maj', [$visiteurController, 'acceptation_maj']);
         $app->get('/visiteur', [$visiteurController, 'default']);
 
         break;
 
     case 1:
     case 2:
-
+    case 5:
         $app->get('/', [$visiteurController, 'default']);
         $app->get('/Gerer_Rgpd', [$rgpdController, 'validerRGPD']);
         $app->post('/Gerer_Rgpd/valider', [$rgpdController, 'validerRGPD']);
@@ -121,6 +122,7 @@ switch ((int) $typeConnexion) {
         $app->get('/visiteur/SeConnecter', [$visiteurController, 'SeConnecter']);
         $app->get('/SeConnecter', [$visiteurController, 'SeConnecter']);
         $app->post('/visiteur/submitModifMDPForce', [$visiteurController, 'submitModifMDPForce']);
+        $app->post('/acceptation_maj', [$visiteurController, 'acceptation_maj']);
 
 
         break;
@@ -169,30 +171,10 @@ switch ((int) $typeConnexion) {
         $app->post('/SeConnecter', [$visiteurController, 'SeConnecter']);
         $app->get('/visiteur/SeConnecter', [$visiteurController, 'SeConnecter']);
         $app->get('/SeConnecter', [$visiteurController, 'SeConnecter']);
+        $app->post('/acceptation_maj', [$visiteurController, 'acceptation_maj']);
         $app->get('/', [$visiteurController, 'default']);
 
 
     default:
-
-    case 5:
-        $app->get('/', [$visiteurController, 'default']);
-        $app->get('/Gerer_Rgpd', [$rgpdController, 'validerRGPD']);
-        $app->post('/Gerer_Rgpd/valider', [$rgpdController, 'validerRGPD']);
-        $app->post('/Gerer_Rgpd/validerRGPD', [$rgpdController, 'validerRGPD']);
-
-        $app->get('/Gerer_CommandeClient', [$commandeClientController, 'default']);
-        $app->get('/Gerer_CommandeClient/VoirDetailCommande/{idCommande}', [$commandeClientController, 'VoirDetailCommande']);
-        $app->post('/Gerer_CommandeClient/Signalee_CommandeReceptionnee/{idCommande}', [$commandeClientController, 'Signalee_CommandeReceptionnee']);
-        $app->post('/Gerer_CommandeClient/Signalee_CommandeReceptionneeIncident/{idCommande}', [$commandeClientController, 'Signalee_CommandeReceptionneeIncident']);
-        $app->get('/Gerer_CommandeClient/AfficherCommandePDF/{idCommande}', [$commandeClientController, 'AfficherCommandePDF']);
-        $app->get('/Gerer_Panier', [$panierController, 'default']);
-        $app->post('/Gerer_Panier/diminuerQTT/{idProduit}', [$panierController, 'diminuerQTT']);
-        $app->post('/Gerer_Panier/augmenterQTT/{idProduit}', [$panierController, 'augmenterQTT']);
-        $app->get('/Gerer_Panier/validerPanier', [$panierController, 'validerPanier']);
-        $app->get('/Gerer_MonCompte_Salarie', [$monCompteSalarieController, 'default']);
-        $app->get('/Gerer_MonCompte_Salarie/changerMDP', [$monCompteSalarieController, 'changerMDP']);
-        $app->post('/Gerer_MonCompte_Salarie/submitModifMDP', [$monCompteSalarieController, 'submitModifMDP']);
-        $app->get('/Gerer_MonCompte_Salarie/SeDeconnecter', [$monCompteSalarieController, 'SeDeconnecter']);
-        $app->get('/Catalogue_client', [$catalogueClientController, 'default']);
 }
 $app->run();

@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Modele;
+
+use App\Utilitaire\Singleton_ConnexionPDO;
+use PDO;
+
+class Modele_Acceptation
+{
+
+    static function Acceptation_DonneListeParIdUtilisateur($idUtilisateur): array
+    {
+        $connexionPDO = Singleton_ConnexionPDO::getInstance();
+        $requetePreparee = $connexionPDO->prepare('SELECT * FROM `acceptation` WHERE idUtilisateur = :paramidUtilisateur');
+        $requetePreparee->bindParam('paramidUtilisateur', $idUtilisateur);
+        $reponse = $requetePreparee->execute(); //$reponse boolean sur l'état de la requête
+        return $requetePreparee->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    static function Acceptation_CreerListeInitialePourUtilisateur($IdUtilisateur, $bEtatInitiale): void
+    {
+        $connexionPDO = Singleton_ConnexionPDO::getInstance();
+        $listeFinalite = Modele_Finalite::Finalite_DonneListe();
+        foreach ($listeFinalite as $finalite) {
+            $idFinalite = $finalite['idFinalite'];
+            $requetePreparee = $connexionPDO->prepare('INSERT INTO `acceptation` (idUtilisateur, idFinalite, aAccepte) VALUES (:paramidUtilisateur, :paramidFinalite, :parametat)');
+            $requetePreparee->bindParam('paramidUtilisateur', $IdUtilisateur);
+            $requetePreparee->bindParam('paramidFinalite', $idFinalite);
+            $requetePreparee->bindParam('parametat', $bEtatInitiale, PDO::PARAM_BOOL);
+            $reponse = $requetePreparee->execute(); //$reponse boolean sur l'état de la requête
+        }
+    }
+
+    static function Acceptation_Maj($IdUtilisateur, $IdFinalite, $bEtat): void
+    {
+        $connexionPDO = Singleton_ConnexionPDO::getInstance();
+        $requetePreparee = $connexionPDO->prepare('UPDATE `acceptation` SET aAccepte = :parametat WHERE idUtilisateur = :paramidUtilisateur AND idFinalite = :paramidFinalite');
+        $requetePreparee->bindParam('paramidUtilisateur', $IdUtilisateur);
+        $requetePreparee->bindParam('paramidFinalite', $IdFinalite);
+        $requetePreparee->bindParam('parametat', $bEtat, PDO::PARAM_BOOL);
+        $reponse = $requetePreparee->execute(); //$reponse boolean sur l'état de la requête
+    }
+}

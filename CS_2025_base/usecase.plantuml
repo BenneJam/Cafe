@@ -15,19 +15,8 @@ actor :administrateur du logiciel: as admin
 actor :utilisateur Cafe: as userCafe
 actor :entreprise cliente: as entreprise
 actor :salarié entreprise cliente: as salarie
-actor :redacteur: as redact
-actor :commercial: as comm
 
-admin --> UC_Gerer_Compte
-UC_Gerer_Compte --> salarie
 
-redact --> UC_Gerer_Catalogue
 
-comm --> UC_Gerer_Entreprise
-comm --> UC_Gerer_Commande
 
-entreprise --> UC_G_Cat_Produit
-entreprise --> UC_G_Produit
-
-userCafe --> UC_MDP
 @enduml
